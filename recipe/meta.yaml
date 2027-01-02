@@ -1,87 +1,58 @@
 {% set name = "watex" %}
-{% set version = "0.3.3" %}
+{% set version = "2.3.0" %}
+{% set python_min = "3.11" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 309e7790bc233bf3726f9ff7ff6a7ba643776d0fb0341bd6571bc57a4c105dd0
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/watex-{{ version }}.tar.gz
+  sha256: 98c5e411a730866cfa246172490f6bf70d6712c43cd442c9649ad7105bb0b0f5
 
 build:
-  number: 0
   noarch: python
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   entry_points:
-    - version= watex.cli:version
-  script: {{ PYTHON }} -m pip install . -vv
+    - watex = watex.cli:main
 
 requirements:
   host:
+    - python {{ python_min }}
     - pip
-    - python >=3.9
+    - setuptools >=77
   run:
-    - cython >=0.29.33
-    - numpy >=1.23.0
-    - scipy >=1.9.0
-    - pandas >=1.4.0
-    - pyyaml >=5.0.0
-    - openpyxl >=3.1.1
-    - seaborn >=0.12.0
-    - joblib >=1.2.0
-    - six >=1.16.0
-    - xgboost >=1.7.0
-    - pyproj >=3.3.0
-    - python >=3.9
-    - setuptools
-    - pytables >=3.6.1
-    - h5py >=3.2.0
-    - scikit-learn ==1.2.1
-    - threadpoolctl >=2.2.0
-    - matplotlib-base ==3.5.3
-    - tqdm
-    - click
+    - python >={{ python_min }}
+    - numpy >=1.26
+    - scipy >=1.12
+    - pandas >=2.2
+    - scikit-learn >=1.6
+    - joblib >=1.3
+    - matplotlib-base >=3.8
+    - openpyxl >=3.1
 
 test:
+  requires:
+    - python {{ python_min }}
+    - pip
   imports:
     - watex
-    - watex._build
-    - watex.analysis
-    - watex.cases
-    - watex.datasets
-    - watex.datasets.data
-    - watex.datasets.data.edis
-    - watex.datasets.descr
-    - watex.etc
-    - watex.exlib
-    - watex.externals
-    - watex.externals._pkgs
-    - watex.geology
-    - watex.methods
-    - watex.models
-    - watex.utils
-    - watex.view
+    - watex.cli
   commands:
-    - version --help
-  requires:
-    - pytest
+    - watex --version
+    - watex example semien test.csv
+    - watex ves test.csv
+    - pip check
 
 about:
-  home: https://github.com/WEgeophysics/watex
+  home: https://github.com/earthai-tech/watex
+  summary: "Water exploration in Python: geophysics, machine learning and hydrogeology"
   license: BSD-3-Clause
   license_family: BSD
   license_file: LICENSE
-  summary: Machine learning research in water exploration
-  description: |
-    watex is a Python library to solve engineering problems 
-    in the field of groundwater exploration. It brings 
-    intelligent approaches to minimize the unsuccessful drillings, 
-    unsustainable boreholes, reduce the cost of the 
-    hydrogeology parameter collections, predict the 
-    groundwater flow rate, the level of water 
-    inrush, recover the electromagnetic loss signals...
-  doc_url: https://watex.readthedocs.io
-  dev_url: https://github.com/WEgeophysics/watex
+  doc_url: https://watex.readthedocs.io/en/latest/
+  dev_url: https://github.com/earthai-tech/watex
 
 extra:
   recipe-maintainers:
